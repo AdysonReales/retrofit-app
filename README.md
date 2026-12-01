@@ -4,7 +4,7 @@ android studio repository for application development 3 class
 
 # Employee directory
 
-A Spring Boot/MySQL API and a native Android client for listing employees, viewing details and creating or editing records. Images are specified as HTTP(S) URLs and the URL is stored with the employee in MySQL; use a URL reachable from the Android device. Existing records without an image show a placeholder.
+A Spring Boot/MySQL API and the supplied Kotlin, Compose and Retrofit Android sample. The backend stores employee details and image URLs. The Android sample currently lists employee IDs and names; its image, detail, create and edit screens remain to be implemented.
 
 ## Start the backend
 
@@ -29,6 +29,6 @@ Use a real publicly accessible image URL to see the image. `GET /api/employee` l
 
 ## Run the Android app
 
-Open the `EmployeeApp` directory in Android Studio, allow Gradle sync to install the required Android SDK and plugin, and run it on an emulator. The default API address is `http://10.0.2.2:8080`, which points from the Android emulator to the computer running the backend. For a physical device, change `BASE_URL` in `MainActivity.java` to the computer's LAN address and ensure that the device can reach port 8080. The app permits cleartext HTTP for local development; use HTTPS and restrict cleartext traffic before deployment.
+Open the `EmployeeApp` directory in Android Studio and allow Gradle sync to download the dependencies and Android SDK 35. Run it on an API 35 or later emulator. The default API address is `http://10.0.2.2:8080`, which points from the Android emulator to the computer running the backend. For a physical device, change `BASE_URL` in `EmployeeApp/app/src/main/java/com/gabriel/employeeapp/di/RetrofitClient.kt` to the computer's LAN address and ensure that the device can reach port 8080. The sample permits cleartext HTTP for local development; use HTTPS and restrict cleartext traffic before deployment.
 
-Tap a list entry to view its image and details, use Edit to modify it, or use Add employee to create one. Enter an image URL in the form; leaving it blank uses the placeholder.
+The supplied sample fetches and displays IDs and names. An empty list or a connection error currently leaves the loading message on screen. The assignment's image, detail, create and edit screens are not yet implemented in this sample.
