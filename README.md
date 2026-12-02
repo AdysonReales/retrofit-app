@@ -4,7 +4,7 @@ android studio repository for application development 3 class
 
 # Employee directory
 
-A Spring Boot/MySQL API and the supplied Kotlin, Compose and Retrofit Android sample. The backend stores employee details and image URLs. The Android sample currently lists employee IDs and names; its image, detail, create and edit screens remain to be implemented.
+A Spring Boot/MySQL API and a Kotlin, Compose and Retrofit Android employee directory. Browse employees with photos, view their details, and add or edit records. The backend stores employee details and image URLs in MySQL.
 
 ## Start the backend
 
@@ -31,4 +31,4 @@ Use a real publicly accessible image URL to see the image. `GET /api/employee` l
 
 Open the `EmployeeApp` directory in Android Studio and allow Gradle sync to download the dependencies and Android SDK 35. Run it on an API 35 or later emulator. The default API address is `http://10.0.2.2:8080`, which points from the Android emulator to the computer running the backend. For a physical device, change `BASE_URL` in `EmployeeApp/app/src/main/java/com/gabriel/employeeapp/di/RetrofitClient.kt` to the computer's LAN address and ensure that the device can reach port 8080. The sample permits cleartext HTTP for local development; use HTTPS and restrict cleartext traffic before deployment.
 
-The supplied sample fetches and displays IDs and names. An empty list or a connection error currently leaves the loading message on screen. The assignment's image, detail, create and edit screens are not yet implemented in this sample.
+Tap an employee to view their details and edit their record, or tap Add employee to create one. Photos use direct HTTP(S) image URLs; an initial is shown when no image is available. The image itself remains hosted at its URL.
